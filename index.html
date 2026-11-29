@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f4e79">
+  <title>短答○×クイズ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- スタート画面 -->
+    <section id="screen-home" class="screen">
+      <h1>短答○×クイズ</h1>
+
+      <h2 class="label">科目</h2>
+      <div class="choice-grid" id="subject-buttons">
+        <button class="choice is-selected" data-subject="すべて">すべて</button>
+        <button class="choice" data-subject="憲法">憲法</button>
+        <button class="choice" data-subject="民法">民法</button>
+        <button class="choice" data-subject="刑法">刑法</button>
+      </div>
+
+      <h2 class="label">出題</h2>
+      <div class="choice-grid two" id="mode-buttons">
+        <button class="choice is-selected" data-mode="all">全部の問題</button>
+        <button class="choice" data-mode="wrong">間違えた問題だけ<span id="wrong-count" class="badge">0</span></button>
+      </div>
+
+      <p id="home-message" class="message" aria-live="polite"></p>
+
+      <button id="start-button" class="primary">スタート</button>
+      <button id="clear-wrong-button" class="link">間違えた記録をすべて消す</button>
+    </section>
+
+    <!-- 問題画面 -->
+    <section id="screen-quiz" class="screen" hidden>
+      <div class="quiz-header">
+        <span id="quiz-subject" class="tag"></span>
+        <span id="quiz-progress"></span>
+      </div>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+
+      <p id="quiz-text" class="question"></p>
+
+      <div id="answer-buttons" class="answer-grid">
+        <button class="answer maru" data-answer="○" aria-label="○（正しい）">○</button>
+        <button class="answer batsu" data-answer="×" aria-label="×（誤り）">×</button>
+      </div>
+
+      <div id="feedback" class="feedback" hidden>
+        <p id="feedback-result" class="result"></p>
+        <p class="correct-line">正解：<strong id="feedback-answer"></strong></p>
+        <h3>解説</h3>
+        <p id="feedback-explain"></p>
+        <h3>根拠条文</h3>
+        <p id="feedback-basis" class="basis"></p>
+        <button id="next-button" class="primary">次へ</button>
+      </div>
+
+      <button id="quit-button" class="link">やめてスタート画面へ</button>
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="screen-result" class="screen" hidden>
+      <h1>結果</h1>
+      <p class="score"><span id="result-rate">0</span><small>%</small></p>
+      <p id="result-detail" class="score-detail"></p>
+      <p id="result-wrong-note" class="message"></p>
+      <button id="retry-wrong-button" class="primary">間違えた問題を解き直す</button>
+      <button id="home-button" class="secondary">スタート画面へ</button>
+    </section>
+
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
